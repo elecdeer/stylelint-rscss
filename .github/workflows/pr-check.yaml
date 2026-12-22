@@ -3,34 +3,34 @@ name: PR Check
 on:
   pull_request:
 
-concurrency: 
+concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Enable corepack
-        run: corepack enable pnpm
-
-      - name: Setup Node.js
-        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
-          node-version: 24.x
-          cache: "pnpm"
-  
-      - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+          node-version-file: ".node-version"
+          cache: true
+          run-install: |
+            - args: ["--frozen-lockfile"]
 
-      - name: type-check
-        run: pnpm run check:type
-
-      - name: biome-check
-        run: pnpm run check:biome
+      - name: check
+        run: vp check --deny-warnings
 
       - name: test
-        run: pnpm run test
+        run: vp test
+
+      - name: build
+        run: vp pack

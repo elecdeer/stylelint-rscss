@@ -1,4 +1,4 @@
-import { describe } from "vitest";
+import { describe } from "vite-plus/test";
 import { getTestRule } from "vitest-stylelint-utils";
 
 import plugin from "./class_format";

@@ -1,3 +1,12 @@
-allowBuilds:
-  # The platform binary comes from optionalDependencies, so the postinstall script is not needed.
-  esbuild: false
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vitest: 5.1.2
+  vite-plus: 1.11.1
+
+overrides:
+  # vite-plus ships its own vite, so every transitive vite must resolve to the same core.
+  vite@*: "catalog:"
+  # A second vitest copy would split the runner state between vite-plus and vitest-stylelint-utils.
+  vitest@*: "catalog:"
+  # vitest-stylelint-utils does not declare support for stylelint 18 in its peer range yet.
+  vitest-stylelint-utils>stylelint:peer: "*"
