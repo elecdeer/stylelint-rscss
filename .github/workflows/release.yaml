@@ -32,16 +32,11 @@ jobs:
           run-install: |
             - args: ["--frozen-lockfile"]
 
-      # oidc publish requires npm@11.5.1+
-      - name: Update npm
-        run: npm install -g npm@11.8.0
-
       - name: Build
         run: vp pack
 
       - name: Create Release Pull Request
-        uses: changesets/action@c48e67d110a68bc90ccf1098e9646092baacaa87 # v1.6.0
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
-          publish: "pnpm exec changeset publish"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # changesets delegates to `pnpm publish`, which handles npm OIDC and provenance itself.
+          publish-script: "pnpm exec changeset publish"
