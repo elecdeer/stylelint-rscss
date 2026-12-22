@@ -3,7 +3,7 @@
 > Validate CSS (and SCSS, Less, SugarSS) to RSCSS conventions
 
 
-This repository is a maintenance fork of [rstacruz/stylelint-rscss](https://github.com/rstacruz/stylelint-rscss). It has been rewritten in TypeScript and is compatible with stylelint v16.
+This repository is a maintenance fork of [rstacruz/stylelint-rscss](https://github.com/rstacruz/stylelint-rscss). It has been rewritten in TypeScript and is compatible with stylelint v16.8.2+, v17 and v18.
 
 stylelint-rscss is a plugin for [stylelint] to validate your code against [RSCSS] conventions. It supports SCSS (Sass), SugarSS and Less, as supported by stylelint.
 
@@ -72,6 +72,8 @@ You need to install stylelint globally (`npm install -g stylelint`) for text edi
 ```sh
 npm install -g stylelint
 ```
+
+Stylelint v18 no longer resolves configs and plugins from the global `node_modules` directory, so install stylelint-rscss locally in your project.
 
 After that, here are the plugins I'd recommend:
 
