@@ -33,13 +33,11 @@ describe("basic class format", () => {
 			},
 			{
 				code: ".badcomponent.-xyz { }",
-				message:
-					"Invalid component name: '.badcomponent.-xyz' (rscss/class-format)",
+				message: "Invalid component name: '.badcomponent.-xyz' (rscss/class-format)",
 			},
 			{
 				code: ".badcomponent.-abc > .xyz { }",
-				message:
-					"Invalid component name: '.badcomponent.-abc' (rscss/class-format)",
+				message: "Invalid component name: '.badcomponent.-abc' (rscss/class-format)",
 			},
 			{
 				code: ".too-many.component-names { }",
@@ -48,13 +46,11 @@ describe("basic class format", () => {
 			},
 			{
 				code: "._badhelper.-variant { }",
-				message:
-					"Invalid helper name: '._badhelper.-variant' (rscss/class-format)",
+				message: "Invalid helper name: '._badhelper.-variant' (rscss/class-format)",
 			},
 			{
 				code: "._badhelper.element { }",
-				message:
-					"Invalid helper name: '._badhelper.element' (rscss/class-format)",
+				message: "Invalid helper name: '._badhelper.element' (rscss/class-format)",
 			},
 			{
 				code: ".my-component > .bad_element { }",
@@ -93,13 +89,11 @@ describe("pascal case", () => {
 			},
 			{
 				code: ".badComponent.-xyz { }",
-				message:
-					"Invalid component name: '.badComponent.-xyz' (rscss/class-format)",
+				message: "Invalid component name: '.badComponent.-xyz' (rscss/class-format)",
 			},
 			{
 				code: ".badComponent.-abc > .xyz { }",
-				message:
-					"Invalid component name: '.badComponent.-abc' (rscss/class-format)",
+				message: "Invalid component name: '.badComponent.-abc' (rscss/class-format)",
 			},
 		],
 	});
@@ -122,13 +116,11 @@ describe("custom format", () => {
 			},
 			{
 				code: ".badComponent.-xyz { }",
-				message:
-					"Invalid component name: '.badComponent.-xyz' (rscss/class-format)",
+				message: "Invalid component name: '.badComponent.-xyz' (rscss/class-format)",
 			},
 			{
 				code: ".badComponent.-abc > .xyz { }",
-				message:
-					"Invalid component name: '.badComponent.-abc' (rscss/class-format)",
+				message: "Invalid component name: '.badComponent.-abc' (rscss/class-format)",
 			},
 		],
 	});

@@ -49,8 +49,7 @@ export const resolveSecondaryConfig = (
 		variant: resolveStyleExpr(_options.variant ?? DEFAULTS.variant),
 		helper: resolveStyleExpr(_options.helper ?? DEFAULTS.helper),
 		maxDepth: _options.maxDepth ?? DEFAULTS.maxDepth,
-		componentWhitelist:
-			_options.componentWhitelist ?? DEFAULTS.componentWhitelist,
+		componentWhitelist: _options.componentWhitelist ?? DEFAULTS.componentWhitelist,
 	};
 };
 

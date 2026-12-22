@@ -9,10 +9,7 @@ const testRule = getTestRule({
 	plugins: [plugin],
 });
 
-const childCssCode = fs.readFileSync(
-	path.resolve(__dirname, "../../fixtures/child.css"),
-	"utf-8",
-);
+const childCssCode = fs.readFileSync(path.resolve(__dirname, "../../fixtures/child.css"), "utf-8");
 
 const childScssCode = fs.readFileSync(
 	path.resolve(__dirname, "../../fixtures/child.scss"),
