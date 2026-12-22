@@ -21,15 +21,8 @@ export default defineConfig({
 	},
 	fmt: {
 		useTabs: true,
-		printWidth: 80,
 		sortImports: { newlinesBetween: false, partitionByNewline: true },
 		sortPackageJson: false,
-		ignorePatterns: [
-			"**/*.md",
-			"**/*.{yml,yaml}",
-			"package.json",
-			"fixtures/**",
-			".stylelintrc",
-		],
+		ignorePatterns: ["**/*.md", "**/*.{yml,yaml}", "package.json", "fixtures/**", ".stylelintrc"],
 	},
 });

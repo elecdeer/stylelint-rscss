@@ -34,9 +34,7 @@ const messages = utils.ruleMessages(ruleName, {
 		return `Invalid variant ${isMultiple ? "names" : "name"}: '${selectors}'`;
 	},
 	tooManyComponents(selector: string) {
-		return `Only one component name is allowed: '${selector
-			.toString()
-			.trim()}'`;
+		return `Only one component name is allowed: '${selector.toString().trim()}'`;
 	},
 	tooDeep(selector: string) {
 		return `Component too deep: '${selector.toString().trim()}'`;
@@ -132,9 +130,7 @@ const validateComponent = (
 	if (options.component) {
 		// Ensure that there's one component name in it.
 		const valids = classes.filter(
-			(c) =>
-				options.component.test(c.value) ||
-				options.componentWhitelist.includes(c.value),
+			(c) => options.component.test(c.value) || options.componentWhitelist.includes(c.value),
 		);
 
 		if (valids.length === 0) {
@@ -198,9 +194,7 @@ const getParts = (selector: parser.Selector) => {
 };
 
 const isSeparator = (node: parser.Node): node is parser.Combinator => {
-	return (
-		node.type === "combinator" && (node.value === " " || node.value === ">")
-	);
+	return node.type === "combinator" && (node.value === " " || node.value === ">");
 };
 
 const isClass = (node: parser.Node): node is parser.ClassName => {
