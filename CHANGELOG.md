@@ -1,5 +1,22 @@
 # @elecdeer/stylelint-rscss
 
+## 2.1.0
+
+### Minor Changes
+
+- [#22](https://github.com/elecdeer/stylelint-rscss/pull/22) [`2a0d77c`](https://github.com/elecdeer/stylelint-rscss/commit/2a0d77c2f155c227f39c369d2cdb319a8f9a4b3f) Thanks [@elecdeer](https://github.com/elecdeer)! - Support Stylelint v18
+  
+  - Peer dependency now also accepts Stylelint v18.0.0+ (v16.8.2+ and v17 are still supported)
+  - Updated `stylelint-scss` to v7.5.0
+  
+  Stylelint v18 itself requires Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`.
+
+### Patch Changes
+
+- [#23](https://github.com/elecdeer/stylelint-rscss/pull/23) [`8045a11`](https://github.com/elecdeer/stylelint-rscss/commit/8045a1141078c8af3339f675658078d13b32ab47) Thanks [@elecdeer](https://github.com/elecdeer)! - Update `postcss-selector-parser` to v7.2.1 and build the package with vite-plus
+
+- [#24](https://github.com/elecdeer/stylelint-rscss/pull/24) [`e4d261e`](https://github.com/elecdeer/stylelint-rscss/commit/e4d261eff538022f302ebd9fe7ed621f6df3a28c) Thanks [@elecdeer](https://github.com/elecdeer)! - Update `postcss` and `postcss-resolve-nested-selector`
+
 ## 2.0.0
 
 ### Major Changes
