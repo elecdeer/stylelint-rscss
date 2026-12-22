@@ -19,6 +19,7 @@ const plugin: stylelint.Rule<boolean | "never", unknown> =
 			selector.nodes.forEach((part) => {
 				if (part.type === "combinator" && part.value === " ") {
 					utils.report({
+						// oxlint-disable-next-line typescript/restrict-template-expressions -- postcss-selector-parser nodes implement toString()
 						message: messages.expected(`${selector}`),
 						node: rule,
 						result,

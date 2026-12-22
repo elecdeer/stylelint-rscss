@@ -45,6 +45,7 @@ const messages = utils.ruleMessages(ruleName, {
 
 const plugin: stylelint.Rule<boolean | "never", SecondaryOptions> = (
 	primaryOption,
+	// oxlint-disable-next-line typescript/no-useless-default-assignment -- stylelint omits the secondary options at runtime although its types require them
 	_options: Partial<SecondaryOptions> = {},
 ) => {
 	const options = resolveSecondaryConfig(_options);
@@ -84,6 +85,7 @@ const validateDepth = (
 	if (typeof options.maxDepth !== "number") return;
 	if (parts.length - 1 > options.maxDepth) {
 		utils.report({
+			// oxlint-disable-next-line typescript/restrict-template-expressions -- postcss-selector-parser nodes implement toString()
 			message: messages.tooDeep(`${selector}`),
 			node,
 			result,
@@ -104,6 +106,7 @@ const validateComponent = (
 	options: ResolvedSecondaryOptions,
 ) => {
 	const classes = parts.filter(isClass);
+	// oxlint-disable-next-line typescript/restrict-template-expressions -- postcss-selector-parser nodes implement toString()
 	const selector = classes.map((c) => `${c}`).join("");
 
 	if (options.helper) {
@@ -218,6 +221,7 @@ const validateElement = (
 	const classes = parts.filter(isClass);
 	if (classes.length === 0) return;
 
+	// oxlint-disable-next-line typescript/restrict-template-expressions -- postcss-selector-parser nodes implement toString()
 	const selector = parts.map((p) => `${p}`).join("");
 	const isAllClasses = classes.length === parts.length;
 
