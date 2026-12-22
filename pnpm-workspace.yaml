@@ -1,0 +1,3 @@
+allowBuilds:
+  # The platform binary comes from optionalDependencies, so the postinstall script is not needed.
+  esbuild: false
