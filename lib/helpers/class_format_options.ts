@@ -8,10 +8,12 @@ export type ClassificationStyle =
 
 type RegExpStr = string;
 export type SecondaryOptions = {
+	/* oxlint-disable typescript/no-redundant-type-constituents -- the union documents the accepted keywords */
 	component: ClassificationStyle | RegExpStr;
 	element: ClassificationStyle | RegExpStr;
 	variant: ClassificationStyle | RegExpStr;
 	helper: ClassificationStyle | RegExpStr;
+	/* oxlint-enable typescript/no-redundant-type-constituents */
 	maxDepth: number;
 	componentWhitelist: string[];
 };
@@ -74,6 +76,7 @@ const EXPR = {
  * // Using custom regular expression
  * resolveStyleExpr(/.../); // returns /.../
  */
+// oxlint-disable-next-line typescript/no-redundant-type-constituents -- the union documents the accepted keywords
 const resolveStyleExpr = (name: ClassificationStyle | string): RegExp => {
 	if (!name || typeof name !== "string") throw new Error("Invalid name option");
 

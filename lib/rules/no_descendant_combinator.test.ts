@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe } from "vitest";
+import { describe } from "vite-plus/test";
 import { getTestRule } from "vitest-stylelint-utils";
 
 import plugin from "./no_descendant_combinator";
